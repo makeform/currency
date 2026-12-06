@@ -1,5 +1,11 @@
 # Change Logs
 
+## v2.0.3
+
+ - `export`: amount and currency in separate columns, so amounts stay summable
+ - upgrade `@plotdb/srcbuild` and `fedep` ( npm audit: no high / critical left )
+
+
 ## v2.0.2
 
  - move `@plotdb/srcbuild` to devDependencies
