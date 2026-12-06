@@ -3,8 +3,8 @@ module.exports =
     name: "@makeform/input", extend: {name: "@makeform/common"}
     dependencies: [{name: "marked", version: "main", path: "marked.min.js"}]
     i18n:
-      "en": "單位": "unit"
-      "zh-TW": "unit": "單位"
+      "en": {"單位": "unit", "金額": "Amount", "幣別": "Currency"}
+      "zh-TW": {"unit": "單位", "金額": "金額", "幣別": "幣別"}
   init: (opt) -> opt.pubsub.fire \subinit, mod: mod(opt)
 
 mod = ({root, ctx, data, parent, t}) -> 
@@ -77,4 +77,13 @@ mod = ({root, ctx, data, parent, t}) ->
     return (typeof(v) == \undefined) or (typeof(v) == \string and v.trim! == "") or v == null
   content: (v) ->
     if v and typeof(v) == \object => v.v else v
+  # amount and currency in separate columns, so amounts stay summable in sheets.
+  export: ->
+    v = @value!
+    amount = @content(v)
+    currency = if amount? and amount != '' => (v and v.currency) or '' else ''
+    [
+      {uid: \amount, path: [t(\金額)], sort-key: [0], value: amount}
+      {uid: \currency, path: [t(\幣別)], sort-key: [1], value: currency}
+    ]
 
