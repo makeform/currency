@@ -1,5 +1,11 @@
 # Change Logs
 
+## v2.0.4
+
+ - show the stored currency when loading a saved value
+ - write the currency back to the value when changed from the dropdown
+
+
 ## v2.0.3
 
  - `export`: amount and currency in separate columns, so amounts stay summable

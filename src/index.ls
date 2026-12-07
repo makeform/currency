@@ -15,6 +15,10 @@ mod = ({root, ctx, data, parent, t}) ->
     lc.currency = @mod.info.config.default-currency or @mod.info.config.available-currencies.0
     view = {}
     @on \change, (v) ~>
+      # follow the stored currency, otherwise saving again overwrites it with the default one.
+      if v and typeof(v) == \object and v.currency and v.currency != lc.currency =>
+        lc.currency = v.currency
+        if view.render => view.render \currency
       c = @content v
       if !(c?) => c = ''
       if view.get(\input).value == c => return
@@ -53,9 +57,13 @@ mod = ({root, ctx, data, parent, t}) ->
           key: -> it
           view:
             text: "@": ({node, ctx}) -> t(ctx)
-            action: click: "@": ({ctx, views})  ->
+            action: click: "@": ({ctx, views}) ~>
               lc.currency = ctx
               views.1.render \currency
+              # save the new currency along with the amount; an empty amount is saved when typed.
+              v = @value!
+              if @is-empty(v) => return
+              @value(if v and typeof(v) == \object => ({} <<< v <<< {currency: ctx}) else {v: v, currency: ctx})
 
         input: ({node}) ~>
           readonly = !!@mod.info.meta.readonly
